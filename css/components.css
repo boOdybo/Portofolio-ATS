@@ -940,7 +940,11 @@
 
 #cv-workstation .section-eyebrow,
 #cv-workstation .section-title,
-#cv-workstation .section-subtitle { color: #000000; }
+#cv-workstation .section-subtitle {
+  color: #000000 !important;
+  background: none !important;
+  -webkit-text-fill-color: #000000 !important;
+}
 .cv-workbench-card { background: #ffffff; border: 1px solid #000000; border-radius: 0; box-shadow: none; }
 .cv-controls-toolbar { border-bottom: 1px solid #000000; }
 .cv-role-pill-btn {
