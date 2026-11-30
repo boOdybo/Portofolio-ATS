@@ -248,11 +248,12 @@
 
           <!-- Project Filter Tabs -->
           <div class="projects-filter-bar">
-            <button class="filter-pill active" data-filter="all">All Systems (10)</button>
-            <button class="filter-pill" data-filter="embedded-iot">Embedded &amp; IoT</button>
-            <button class="filter-pill" data-filter="robotics-ai">Robotics &amp; AI</button>
-            <button class="filter-pill" data-filter="biometrics">Biometrics &amp; Assistive</button>
-            <button class="filter-pill" data-filter="renewable">Renewable Energy</button>
+            <button class="filter-pill active" data-filter="all" data-i18n="projectFilters.all">All Projects (16)</button>
+            <button class="filter-pill" data-filter="embedded-iot" data-i18n="projectFilters.embedded">Embedded &amp; IoT</button>
+            <button class="filter-pill" data-filter="robotics-ai" data-i18n="projectFilters.robotics">Robotics &amp; AI</button>
+            <button class="filter-pill" data-filter="biometrics" data-i18n="projectFilters.biometrics">Biometrics &amp; Assistive</button>
+            <button class="filter-pill" data-filter="renewable" data-i18n="projectFilters.renewable">Renewable Energy</button>
+            <button class="filter-pill" data-filter="fabrication" data-i18n="projectFilters.fabrication">Digital Fabrication</button>
           </div>
 
           <div class="projects-bento-grid" id="projectsGrid">
@@ -362,7 +363,7 @@
           <div class="cv-workbench-card">
             <div class="cv-controls-toolbar">
               <div class="cv-role-pills-list">
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); margin-right: 6px;" data-i18n="cv.targetRole">
+                <span class="cv-target-role-label" data-i18n="cv.targetRole">
                   Target Role:
                 </span>
                 <button class="cv-role-pill-btn active" data-role="embedded">Embedded Systems &amp; IoT</button>
@@ -373,11 +374,11 @@
 
               <div class="cv-export-actions">
                 <button class="btn btn-glass btn-sm" id="cvCopyBtn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  
                   <span data-i18n="cv.copyText">Copy Plaintext CV</span>
                 </button>
                 <button class="btn btn-primary btn-sm" id="cvPrintBtn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  
                   <span data-i18n="cv.exportPdf">Print / Save ATS PDF</span>
                 </button>
               </div>
