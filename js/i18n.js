@@ -51,6 +51,10 @@ const I18N_DICTIONARY = {
       contactTitle: "Initiate Direct Technical Contact",
       contactDesc: "Ready to discuss embedded systems development, hardware prototyping, project collaboration, or engineering roles."
     },
+    projectFilters: {
+      all: "All Projects (16)", embedded: "Embedded & IoT", robotics: "Robotics & AI",
+      biometrics: "Biometrics & Assistive", renewable: "Renewable Energy", fabrication: "Digital Fabrication"
+    },
     modal: {
       architectureFlow: "System Architecture & Data Flow",
       technicalSpecs: "Hardware & Technical Specifications",
@@ -122,6 +126,10 @@ const I18N_DICTIONARY = {
       contactEyebrow: "قنوات التواصل",
       contactTitle: "تواصل مهني مباشر وسريع",
       contactDesc: "جاهز لمناقشة تطوير الأنظمة المدمجة، تصنيع النماذج الأولية، أو الانضمام لفرق العمل الهندسية."
+    },
+    projectFilters: {
+      all: "كل المشروعات (16)", embedded: "الأنظمة المدمجة وإنترنت الأشياء", robotics: "الروبوتات والذكاء الاصطناعي",
+      biometrics: "الأنظمة الحيوية والمساعدة", renewable: "الطاقة المتجددة", fabrication: "التصنيع الرقمي"
     },
     modal: {
       architectureFlow: "معمارية النظام وسلسلة تدفق البيانات",
