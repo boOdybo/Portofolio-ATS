@@ -99,11 +99,11 @@ class CvEngine {
     // Filter projects based on role
     let relevantProjects = PORTFOLIO_DATA.projects;
     if (this.currentRole === 'embedded') {
-      relevantProjects = PORTFOLIO_DATA.projects.filter(p => p.category === 'embedded-iot' || p.id === 'ai-robot' || p.id === 'voice-wheelchair');
+      relevantProjects = PORTFOLIO_DATA.projects.filter(p => p.category === 'embedded-iot' || p.id === 'ai-robot' || p.id === 'voice-wheelchair' || p.id === 'esp32-robot-car');
     } else if (this.currentRole === 'pcb') {
       relevantProjects = PORTFOLIO_DATA.projects.filter(p => p.id === 'optinutri' || p.id === 'smart-home' || p.id === 'desalination-monitor' || p.id === 'solar-dryer');
     } else if (this.currentRole === 'trainer') {
-      relevantProjects = PORTFOLIO_DATA.projects.filter(p => p.id === 'optinutri' || p.id === 'ai-robot' || p.id === 'sign-glove');
+      relevantProjects = PORTFOLIO_DATA.projects.filter(p => p.id === 'optinutri' || p.id === 'ai-robot' || p.id === 'sign-glove' || p.id === 'robotic-arm-pca9685');
     }
 
     const html = `
@@ -112,19 +112,19 @@ class CvEngine {
           <h2 class="cv-sheet-name">${profile.name[lang]}</h2>
           <div class="cv-sheet-title">${roleInfo.title} | ${profile.nickname[lang]}</div>
           <div class="cv-sheet-contact">
-            <span>📍 ${profile.location[lang]}</span>
-            <span>📞 ${profile.phone}</span>
-            <span>✉️ ${profile.email}</span>
-            <span>🔗 linkedin.com/in/${profile.linkedinUser}</span>
-            <span>💻 github.com/${profile.githubUser}</span>
-            <span>📺 youtube.com/${profile.youtubeUser}</span>
+            <span>Location: ${profile.location[lang]}</span>
+            <span>Phone: ${profile.phone}</span>
+            <span>Email: ${profile.email}</span>
+            <span>LinkedIn: linkedin.com/in/${profile.linkedinUser}</span>
+            <span>GitHub: github.com/${profile.githubUser}</span>
+            <span>YouTube: youtube.com/${profile.youtubeUser}</span>
           </div>
         </div>
 
         <!-- Professional Summary -->
         <div class="cv-sheet-section">
           <h3 class="cv-sheet-section-title">${lang === 'ar' ? 'الملخص المهني' : 'PROFESSIONAL SUMMARY'}</h3>
-          <p style="font-size: 0.92rem; color: #334155; line-height: 1.7;">
+          <p class="cv-sheet-summary">
             ${roleInfo.summary}
           </p>
         </div>
@@ -132,13 +132,7 @@ class CvEngine {
         <!-- Technical Skills Matrix -->
         <div class="cv-sheet-section">
           <h3 class="cv-sheet-section-title">${lang === 'ar' ? 'المهارات التقنية الأساسية' : 'CORE TECHNICAL SKILLS'}</h3>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            ${roleInfo.coreSkills.map(sk => `
-              <span style="font-family: var(--font-mono); font-size: 0.78rem; padding: 4px 10px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; color: #166534; font-weight: 600;">
-                ${sk}
-              </span>
-            `).join('')}
-          </div>
+          <p class="cv-sheet-skills">${roleInfo.coreSkills.join('; ')}</p>
         </div>
 
         <!-- Experience -->
@@ -148,7 +142,7 @@ class CvEngine {
           <div class="cv-sheet-item">
             <div class="cv-sheet-item-head">
               <span>${lang === 'ar' ? 'مؤسس ومطور الإلكترونيات — TronicsHub' : 'Founder & Lead Hardware Developer — TronicsHub'}</span>
-              <span style="font-family: var(--font-mono); font-size: 0.82rem; color: #0284c7;">${lang === 'ar' ? 'أكتوبر 2024 – حتى الآن' : 'Oct 2024 – Present'}</span>
+              <span class="cv-sheet-date">${lang === 'ar' ? 'أكتوبر 2024 – حتى الآن' : 'Oct 2024 – Present'}</span>
             </div>
             <div class="cv-sheet-item-sub">${profile.location[lang]}</div>
             <ul class="cv-sheet-bullets">
@@ -161,7 +155,7 @@ class CvEngine {
           <div class="cv-sheet-item">
             <div class="cv-sheet-item-head">
               <span>${lang === 'ar' ? 'صانع محتوى ومحاضر تقني — قناة ملاذ (Malaz)' : 'Technical Instructor & Educational Creator — Malaz Academy'}</span>
-              <span style="font-family: var(--font-mono); font-size: 0.82rem; color: #0284c7;">${lang === 'ar' ? 'ديسمبر 2020 – حتى الآن' : 'Dec 2020 – Present'}</span>
+              <span class="cv-sheet-date">${lang === 'ar' ? 'ديسمبر 2020 – حتى الآن' : 'Dec 2020 – Present'}</span>
             </div>
             <div class="cv-sheet-item-sub">1.81K+ Subscribers | 262 Published Video Lectures</div>
             <ul class="cv-sheet-bullets">
@@ -173,16 +167,16 @@ class CvEngine {
 
         <!-- Selected Engineering Projects -->
         <div class="cv-sheet-section">
-          <h3 class="cv-sheet-section-title">${lang === 'ar' ? 'أبرز المشروعات الهندسية المنفذة' : 'SELECTED ENGINEERING PROJECTS'}</h3>
+          <h3 class="cv-sheet-section-title">${lang === 'ar' ? 'أبرز المشروعات الهندسية' : 'SELECTED ENGINEERING PROJECTS'}</h3>
           ${relevantProjects.slice(0, 4).map(p => `
             <div class="cv-sheet-item">
               <div class="cv-sheet-item-head">
                 <span>${p.title[lang]}</span>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #0284c7;">${p.badge}</span>
+                <span class="cv-sheet-project-badge">${p.badge}</span>
               </div>
               <div class="cv-sheet-item-sub">${p.tagline[lang]}</div>
-              <p style="font-size: 0.88rem; color: #475569; margin-bottom: 6px;">${p.summary[lang]}</p>
-              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #64748b;">
+              <p class="cv-sheet-project-summary">${p.summary[lang]}</p>
+              <div class="cv-sheet-architecture">
                 <strong>Architecture:</strong> ${p.architecture}
               </div>
             </div>
@@ -195,12 +189,12 @@ class CvEngine {
           <div class="cv-sheet-item">
             <div class="cv-sheet-item-head">
               <span>${edu.degree[lang]}</span>
-              <span style="font-family: var(--font-mono); font-size: 0.82rem; color: #0284c7;">${edu.year}</span>
+              <span class="cv-sheet-date">${edu.year}</span>
             </div>
             <div class="cv-sheet-item-sub">${edu.institution[lang]}</div>
             <ul class="cv-sheet-bullets">
               <li><strong>${edu.grade[lang]}</strong> — ${edu.ranking[lang]}</li>
-              <li><strong>Graduation Project:</strong> ${edu.gradProject.name} — <span style="color: #16a34a; font-weight: 700;">Score: 300 / 300 (Full Score)</span></li>
+              <li><strong>Graduation Project:</strong> ${edu.gradProject.name} — <span class="cv-sheet-score">Score: 300 / 300 (Full Score)</span></li>
             </ul>
           </div>
         </div>
@@ -221,9 +215,8 @@ class CvEngine {
         <!-- Languages -->
         <div class="cv-sheet-section">
           <h3 class="cv-sheet-section-title">${lang === 'ar' ? 'اللغات' : 'LANGUAGES'}</h3>
-          <p style="font-size: 0.88rem; color: #334155;">
-            • <strong>Arabic:</strong> Native (اللغة الأم) &nbsp;&nbsp;|&nbsp;&nbsp; 
-            • <strong>English:</strong> Technical Working Proficiency (Strong Technical Documentation & Research)
+          <p class="cv-sheet-language">
+            ${lang === 'ar' ? '<strong>العربية:</strong> اللغة الأم | <strong>الإنجليزية:</strong> كفاءة عملية تقنية (توثيق وبحث تقني قوي)' : '<strong>Arabic:</strong> Native (اللغة الأم) | <strong>English:</strong> Technical Working Proficiency (Strong Technical Documentation & Research)'}
           </p>
         </div>
       </div>
